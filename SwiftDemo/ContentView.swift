@@ -9,13 +9,28 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            List(Destination.allCases, id: \.id) { destination in
+                NavigationLink(
+                    value: destination,
+                    label: {
+                        Text(destination.title)
+                    }
+                )
+            }
+            .navigationTitle("Swift Demo")
+            .navigationDestination(for: Destination.self) { destination in
+                VStack {
+                    switch destination {
+                    case .chart:
+                        ChartView()
+                    case .concurrency:
+                        ConcurrencyView()
+                    }
+                }
+                .navigationTitle(destination.title)
+            }
         }
-        .padding()
     }
 }
 
